@@ -7814,6 +7814,7 @@
             "allAgents": "所有代理程式",
             "usageDetails": "用量詳細資訊與歷程記錄",
             "loadingUsage": "正在載入用量…",
+            "quotaNotReported": "未提供配額",
             "usageUnavailable": "無法取得用量",
             "noUsageData": "無用量資料",
             "detailed": "詳細",

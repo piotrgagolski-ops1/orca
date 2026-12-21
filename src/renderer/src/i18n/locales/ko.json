@@ -6725,6 +6725,7 @@
             "allAgents": "모든 에이전트",
             "usageDetails": "사용량 세부 정보 및 기록",
             "loadingUsage": "사용량 로딩 중…",
+            "quotaNotReported": "할당량 미보고",
             "usageUnavailable": "사용량을 확인할 수 없음",
             "noUsageData": "사용량 데이터 없음",
             "detailed": "상세",

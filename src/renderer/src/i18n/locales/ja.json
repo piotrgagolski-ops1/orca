@@ -6732,6 +6732,7 @@
             "allAgents": "全 Agent",
             "usageDetails": "使用量の詳細と履歴",
             "loadingUsage": "使用量を読み込み中…",
+            "quotaNotReported": "割り当て量の報告なし",
             "usageUnavailable": "使用量を取得できません",
             "noUsageData": "使用量データなし",
             "detailed": "詳細",

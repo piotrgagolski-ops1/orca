@@ -110,10 +110,11 @@ export function getUsageRosterRowState(
   if (provider.status === 'unavailable') {
     return {
       kind: 'unavailable',
-      statusLabel: t(
-        'auto.components.status.bar.UsageRosterPanel.usageUnavailable',
-        'Usage unavailable'
-      )
+      statusLabel:
+        provider.provider === 'antigravity' &&
+        provider.usageMetadata?.failureKind === 'usage-unavailable'
+          ? t('auto.components.status.bar.UsageRosterPanel.quotaNotReported', 'Quota not reported')
+          : t('auto.components.status.bar.UsageRosterPanel.usageUnavailable', 'Usage unavailable')
     }
   }
   return {

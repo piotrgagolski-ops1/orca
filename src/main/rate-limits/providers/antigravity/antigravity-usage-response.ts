@@ -147,6 +147,22 @@ function parseGroups(groups: unknown[]): AntigravityUsageBucket[] {
   return parsed
 }
 
+function readEmptyGroupDescriptions(groups: unknown[]): string | null {
+  const descriptions: string[] = []
+  for (const group of groups) {
+    if (!isRecord(group) || !Array.isArray(group.buckets) || group.buckets.length !== 0) {
+      return null
+    }
+    const name = readString(group.name)?.trim()
+    const description = readString(group.description)?.trim()
+    if (!name || !description) {
+      return null
+    }
+    descriptions.push(`${name}: ${description}`)
+  }
+  return descriptions.length > 0 ? descriptions.join('\n\n') : null
+}
+
 /** Null means no valid usage reply, distinct from a successful empty quota payload. */
 export function parseAntigravityUsageEnvelope(value: unknown): AntigravityUsageReading | null {
   if (!isRecord(value)) {
@@ -168,7 +184,9 @@ export function parseAntigravityUsageEnvelope(value: unknown): AntigravityUsageR
     return null
   }
   const buckets = parseGroups(data.groups)
-  if (data.groups.length > 0 && buckets.length === 0) {
+  const emptyGroupDescriptions =
+    buckets.length === 0 ? readEmptyGroupDescriptions(data.groups) : null
+  if (data.groups.length > 0 && buckets.length === 0 && !emptyGroupDescriptions) {
     return null
   }
   const summaryBuckets = selectAntigravitySummaryBuckets(buckets)
@@ -178,7 +196,8 @@ export function parseAntigravityUsageEnvelope(value: unknown): AntigravityUsageR
     session: deriveMostConstrainedWindow(windowsOf(SESSION_WINDOW_MINUTES)),
     weekly: deriveMostConstrainedWindow(windowsOf(WEEKLY_WINDOW_MINUTES)),
     buckets,
-    description: readString(data.description)
+    description:
+      [readString(data.description), emptyGroupDescriptions].filter(Boolean).join('\n\n') || null
   }
 }
 

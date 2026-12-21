@@ -308,7 +308,11 @@ async function readAntigravityUsage(
   }
 
   if (reading.buckets.length === 0) {
-    return unavailable(ANTIGRAVITY_NO_QUOTA_REASON, 'usage-unavailable', now())
+    return unavailable(
+      reading.description ?? ANTIGRAVITY_NO_QUOTA_REASON,
+      'usage-unavailable',
+      now()
+    )
   }
 
   return projectAntigravityUsageLimits(reading, now())

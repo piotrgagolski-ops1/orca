@@ -6734,6 +6734,7 @@
             "allAgents": "所有智能体",
             "usageDetails": "使用详情与历史",
             "loadingUsage": "正在加载使用量…",
+            "quotaNotReported": "未提供配额",
             "usageUnavailable": "使用量不可用",
             "noUsageData": "无使用数据",
             "detailed": "详细",

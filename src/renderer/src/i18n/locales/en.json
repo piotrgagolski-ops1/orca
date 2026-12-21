@@ -7847,6 +7847,7 @@
             "allAgents": "all agents",
             "usageDetails": "Usage details & history",
             "loadingUsage": "Loading usage…",
+            "quotaNotReported": "Quota not reported",
             "usageUnavailable": "Usage unavailable",
             "noUsageData": "No usage data",
             "detailed": "Detailed",

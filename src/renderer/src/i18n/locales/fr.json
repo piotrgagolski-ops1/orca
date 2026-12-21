@@ -7516,6 +7516,7 @@
             "allAgents": "tous les agents",
             "usageDetails": "Détails et historique d'utilisation",
             "loadingUsage": "Chargement de l'utilisation…",
+            "quotaNotReported": "Quota non communiqué",
             "usageUnavailable": "Utilisation indisponible",
             "noUsageData": "Aucune donnée d'utilisation",
             "detailed": "Détaillé",

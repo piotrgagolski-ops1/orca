@@ -7822,6 +7822,7 @@
             "allAgents": "alle Agenten",
             "usageDetails": "Nutzungsdetails und Verlauf",
             "loadingUsage": "Nutzung wird geladen…",
+            "quotaNotReported": "Kontingent nicht gemeldet",
             "usageUnavailable": "Nutzung nicht verfügbar",
             "noUsageData": "Keine Nutzungsdaten",
             "detailed": "Detailliert",

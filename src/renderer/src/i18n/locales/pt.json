@@ -6707,6 +6707,7 @@
             "allAgents": "todos os agentes",
             "usageDetails": "Detalhes e histórico de uso",
             "loadingUsage": "Carregando uso…",
+            "quotaNotReported": "Cota não informada",
             "usageUnavailable": "Uso indisponível",
             "noUsageData": "Nenhum dado de uso",
             "detailed": "Detalhado",

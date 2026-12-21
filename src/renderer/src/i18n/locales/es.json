@@ -6863,6 +6863,7 @@
             "allAgents": "todos los agentes",
             "usageDetails": "Detalles e historial de uso",
             "loadingUsage": "Loading usage…",
+            "quotaNotReported": "Cuota no informada",
             "usageUnavailable": "Usage unavailable",
             "noUsageData": "No usage data",
             "detailed": "Detailed",

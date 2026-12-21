@@ -150,7 +150,7 @@ export function ProviderPanel({
             {name}
           </div>
         )}
-        <div className={mutedClass}>
+        <div className={`whitespace-pre-line break-words ${mutedClass}`}>
           {antigravityChatBillingSource(p.usageMetadata?.chatBilledMethod, t)?.detail ||
             formatRateLimitUserFacingError(p.error, t) ||
             t('auto.components.status.bar.tooltip.1292d4f2ee', 'Unavailable')}

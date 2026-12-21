@@ -1,6 +1,72 @@
 import { expect, it } from 'vitest'
 import { parseAntigravityUsageEnvelope, stdoutShowsModelTurn } from './antigravity-usage-response'
 
+it('distinguishes informational quota groups from malformed or disabled-only buckets', () => {
+  expect(
+    parseAntigravityUsageEnvelope({
+      status: 'SUCCESS',
+      command: {
+        name: 'usage',
+        data: {
+          groups: [
+            {
+              name: 'Gemini Models',
+              description: 'Contact your administrator for usage details.',
+              buckets: []
+            },
+            {
+              name: 'Third-Party Models',
+              description: 'Usage is billed pay-as-you-go.',
+              buckets: []
+            }
+          ]
+        }
+      }
+    })
+  ).toEqual({
+    session: null,
+    weekly: null,
+    buckets: [],
+    description:
+      'Gemini Models: Contact your administrator for usage details.\n\nThird-Party Models: Usage is billed pay-as-you-go.'
+  })
+  for (const group of [
+    null,
+    { name: 'Gemini Models', buckets: [] },
+    { name: 'Gemini Models', description: ' ', buckets: [] },
+    { name: ' ', description: 'Managed quota.', buckets: [] },
+    { name: 'Gemini Models', description: 'Managed quota.' },
+    { name: 'Gemini Models', description: 'Managed quota.', buckets: {} },
+    { name: 'Gemini Models', description: 'Managed quota.', buckets: [{}] },
+    {
+      name: 'Gemini Models',
+      description: 'Managed quota.',
+      buckets: [{ id: 'gemini-weekly', remaining_fraction: 'unknown' }]
+    },
+    {
+      name: 'Gemini Models',
+      description: 'Managed quota.',
+      buckets: [{ id: 'gemini-weekly', remaining_fraction: 1, disabled: true }]
+    }
+  ]) {
+    expect(
+      parseAntigravityUsageEnvelope({
+        status: 'SUCCESS',
+        command: {
+          name: 'usage',
+          data: {
+            description: 'Quota summary.',
+            groups: [
+              { name: 'Third-Party Models', description: 'Pay-as-you-go.', buckets: [] },
+              group
+            ]
+          }
+        }
+      })
+    ).toBeNull()
+  }
+})
+
 it('reads agy zero-value reset times on unused windows as no reset time', () => {
   const bucket = (id: string, window: string, reset_time: string) => ({
     id,

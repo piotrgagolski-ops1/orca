@@ -16,6 +16,43 @@ afterEach(() => {
   setDefaultProxySessionResolver(null)
 })
 
+it('reports descriptive empty quota groups as unavailable instead of a failed refresh', async () => {
+  const limits = await fetchAntigravityRateLimits({
+    ...hostProbe,
+    resolveCommand: async () => '/usr/local/bin/agy',
+    runCommand: async (spec) => ({
+      code: 0,
+      signal: null,
+      stderr: '',
+      timedOut: false,
+      stdout:
+        spec.args?.[0] === '--version'
+          ? '1.6.1\n'
+          : JSON.stringify({
+              status: 'SUCCESS',
+              command: {
+                name: 'usage',
+                data: {
+                  groups: [
+                    {
+                      name: 'Gemini Models',
+                      description: 'Contact your administrator for usage details.',
+                      buckets: []
+                    }
+                  ]
+                }
+              }
+            })
+    })
+  })
+
+  expect(limits.status).toBe('unavailable')
+  expect(limits.usageMetadata?.failureKind).toBe('usage-unavailable')
+  expect(limits.error).toBe('Gemini Models: Contact your administrator for usage details.')
+  expect(limits.session).toBeNull()
+  expect(limits.weekly).toBeNull()
+})
+
 it('parses grouped agy /usage envelopes and forwards Settings proxy env', async () => {
   const spawnedEnvs: (NodeJS.ProcessEnv | undefined)[] = []
   const runCommand: typeof runProcess = async (spec) => {
